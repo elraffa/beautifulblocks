@@ -1,0 +1,44 @@
+/**
+ * The following styles get applied inside the editor only.
+ */
+
+.wp-block-beautiful-blocks-gradient-text {
+	// Editor-specific styles
+	min-height: 50px;
+
+	.animated-gradient-text {
+		// Better cursor for editing
+		cursor: text;
+	}
+
+	.text-content {
+		outline: none;
+
+		span[contenteditable="true"] {
+			outline: none;
+		}
+
+		&:focus,
+		span:focus {
+			outline: 1px dotted rgba(0, 0, 0, 0.2);
+			outline-offset: 2px;
+		}
+	}
+
+	// Adjust border background for editor
+	.gradient-overlay::before {
+		background-color: #fff;
+	}
+}
+
+// Fix ColorPicker spacing in inspector controls
+.block-editor-block-inspector {
+	.components-color-picker {
+		margin-bottom: 0 !important;
+		padding-bottom: 0 !important;
+	}
+
+	.components-color-picker__body {
+		padding-bottom: 8px !important;
+	}
+}

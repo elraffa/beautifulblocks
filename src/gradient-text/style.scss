@@ -1,0 +1,117 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * ReactBits GradientText Component Styles
+ * Source: https://reactbits.dev
+ */
+
+.wp-block-beautiful-blocks-gradient-text {
+	.animated-gradient-text {
+		position: relative;
+		display: flex;
+		max-width: fit-content;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		border-radius: 1.25rem;
+		backdrop-filter: blur(10px);
+		transition: box-shadow 0.5s ease-out;
+		overflow: hidden;
+
+		// Allow font-weight to be customized
+		&.custom-font-weight {
+			font-weight: inherit;
+		}
+	}
+
+	// Text alignment support
+	&[style*="text-align: left"] .animated-gradient-text {
+		margin-left: 0;
+		margin-right: auto;
+	}
+
+	&[style*="text-align: center"] .animated-gradient-text {
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	&[style*="text-align: right"] .animated-gradient-text {
+		margin-left: auto;
+		margin-right: 0;
+	}
+
+	.gradient-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background-size: 300% 100%;
+		animation: gradient linear infinite;
+		border-radius: inherit;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.gradient-overlay::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0;
+		border-radius: inherit;
+		width: calc(100% - 2px);
+		height: calc(100% - 2px);
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		background-color: #fff;
+		z-index: -1;
+	}
+
+	// WordPress editor: use a lighter background for the border
+	.block-editor-writing-flow & .gradient-overlay::before {
+		background-color: #f0f0f0;
+	}
+
+	@keyframes gradient {
+		0% {
+			background-position: 0% 50%;
+		}
+
+		50% {
+			background-position: 100% 50%;
+		}
+
+		100% {
+			background-position: 0% 50%;
+		}
+	}
+
+	.text-content {
+		display: inline-block;
+		position: relative;
+		z-index: 2;
+		background-size: 300% 100%;
+		background-clip: text;
+		-webkit-background-clip: text;
+		color: transparent;
+		animation: gradient linear infinite;
+
+		// Ensure text is selectable
+		user-select: text;
+
+		span {
+			// RichText content inherits color
+			color: inherit;
+		}
+	}
+
+	// Respect reduced motion preferences
+	@media (prefers-reduced-motion: reduce) {
+		.gradient-overlay,
+		.text-content {
+			animation: none;
+		}
+	}
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "beautiful-blocks/split-text",
+  "version": "0.1.0",
+  "title": "Split Text",
+  "category": "beautiful-blocks",
+  "icon": "text",
+  "description": "Animated split text with staggered character or word animations",
+  "example": {},
+  "attributes": {
+    "content": {
+      "type": "string",
+      "source": "html",
+      "selector": ".split-text-container",
+      "default": "Beautiful Split Text Animation"
+    },
+    "splitType": {
+      "type": "string",
+      "default": "chars"
+    },
+    "animationType": {
+      "type": "string",
+      "default": "fadeUp"
+    },
+    "delay": {
+      "type": "number",
+      "default": 50
+    },
+    "duration": {
+      "type": "number",
+      "default": 600
+    },
+    "stagger": {
+      "type": "boolean",
+      "default": true
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 48
+    },
+    "fontWeight": {
+      "type": "number",
+      "default": 700
+    },
+    "textAlign": {
+      "type": "string",
+      "default": "center"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "textdomain": "beautiful-blocks",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
+}

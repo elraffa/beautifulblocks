@@ -1,0 +1,102 @@
+/**
+ * Split Text Animation Styles
+ */
+
+.wp-block-beautiful-blocks-split-text {
+	.split-text-container {
+		display: inline-block;
+		position: relative;
+
+		// Hide initial content before split
+		> span {
+			opacity: 0;
+			position: absolute;
+			pointer-events: none;
+		}
+
+		span[class^="split-"] {
+			display: inline-block;
+			opacity: 0;
+			position: relative;
+			transition-property: opacity, transform;
+			transition-duration: var(--duration, 600ms);
+			transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+			transition-delay: var(--delay, 0ms);
+		}
+	}
+
+	// Animation Types
+
+	// Fade Up
+	.split-fadeUp {
+		transform: translateY(20px);
+	}
+
+	.split-text-container.split-animated .split-fadeUp {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	// Fade In
+	.split-fadeIn {
+		transform: none;
+	}
+
+	.split-text-container.split-animated .split-fadeIn {
+		opacity: 1;
+	}
+
+	// Slide Up
+	.split-slideUp {
+		transform: translateY(40px);
+	}
+
+	.split-text-container.split-animated .split-slideUp {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	// Scale
+	.split-scale {
+		transform: scale(0.5);
+		transform-origin: center;
+	}
+
+	.split-text-container.split-animated .split-scale {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	// Rotate
+	.split-rotate {
+		transform: rotate(-90deg) scale(0.5);
+		transform-origin: center;
+	}
+
+	.split-text-container.split-animated .split-rotate {
+		opacity: 1;
+		transform: rotate(0) scale(1);
+	}
+
+	// Respect reduced motion preferences
+	@media (prefers-reduced-motion: reduce) {
+		.split-text-container span[class^="split-"] {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+	}
+
+	// Split type specific styles
+	.split-words {
+		margin-right: 0.25em;
+
+		&:last-child {
+			margin-right: 0;
+		}
+	}
+
+	.split-lines {
+		display: block;
+	}
+}

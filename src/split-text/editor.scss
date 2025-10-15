@@ -1,0 +1,29 @@
+/**
+ * Editor-only styles for Split Text block
+ */
+
+.wp-block-beautiful-blocks-split-text {
+	min-height: 50px;
+
+	.split-text-editor {
+		outline: none;
+		cursor: text;
+		display: inline-block;
+
+		&:focus {
+			outline: 1px dotted rgba(0, 0, 0, 0.2);
+			outline-offset: 2px;
+		}
+	}
+
+	.split-text-container {
+		outline: none;
+		cursor: text;
+
+		&:focus,
+		span:focus {
+			outline: 1px dotted rgba(0, 0, 0, 0.2);
+			outline-offset: 2px;
+		}
+	}
+}
